@@ -8,7 +8,7 @@ A portable constitution for coding agents: one global `AGENTS.md`, per-project c
 
 ## 这是什么
 
-一份可以软链到 Codex、Claude Code、OpenCode、Gemini CLI 的全局协作规范，加两个按需加载的操作手册。
+一份可以软链到 Codex、Claude Code、OpenCode / UltraCode、Gemini CLI 的全局协作规范，加两个按需加载的操作手册。
 
 它解决的问题：把规则写在项目里，换个项目就失效；把规则堆成一份长文件，模型读到后面就忘了前面；同一段规则复制进十个仓库，改一处漏九处。
 
@@ -42,7 +42,7 @@ git clone https://github.com/PlutoKeating/Project.Projects.git ~/Project.Project
 |---|---|
 | Codex | `~/.codex/AGENTS.md` |
 | Claude Code | `~/.claude/CLAUDE.md` |
-| OpenCode | `~/.config/opencode/AGENTS.md` |
+| OpenCode / UltraCode | `~/.config/opencode/AGENTS.md` |
 | Gemini CLI | `~/.gemini/GEMINI.md` |
 
 然后给每个项目写它自己的 `AGENTS.md`，只写这个项目独有的东西。示例：
@@ -107,4 +107,4 @@ bin/link-harnesses.sh     建立各工具软链
 
 The structure follows three published points: keep the always-on prompt minimal, keep instructions specific enough to be checkable, and keep a single source of truth so rules cannot contradict each other.
 
-Run `bin/link-harnesses.sh` after cloning to wire it into Codex, Claude Code, OpenCode, and Gemini CLI. Licensed under Apache-2.0.
+Run `bin/link-harnesses.sh` after cloning to wire it into Codex, Claude Code, OpenCode / UltraCode, and Gemini CLI. Licensed under Apache-2.0.

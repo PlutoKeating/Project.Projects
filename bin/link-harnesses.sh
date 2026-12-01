@@ -32,6 +32,7 @@ link() {
 
 link "$HOME/.codex/AGENTS.md"
 link "$HOME/.claude/CLAUDE.md"
+# OpenCode 与 UltraCode 共用同一份全局配置
 link "$HOME/.config/opencode/AGENTS.md"
 link "$HOME/.gemini/GEMINI.md"
 
