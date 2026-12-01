@@ -1,6 +1,8 @@
 # AGENTS.md — 全局协作规范
 
-把本文件放在一个固定路径，软链到各 coding agent 的全局指令位置，所有工具同时生效。软链矩阵见 [README](README.md)。
+本文件是规范正本。项目里它位于 `.agents/AGENTS.md`，项目根的 `AGENTS.md` 是项目卡，第一行指向这里。
+
+接入方式、升级、多仓库协作见 [docs/WORKFLOW.md](docs/WORKFLOW.md)。
 
 **优先级**：仓库内的 `AGENTS.md` > 本文件 > 模型默认习惯。
 **分工**：本文件只写跨项目不变量；一个仓库的事实（命令、部署、谁能授权）写进那个仓库的文件。
@@ -148,6 +150,7 @@
 
 ## 14. 索引
 
+- `docs/WORKFLOW.md`：接入、升级与多仓库协作
 - `docs/PROJECT_LAYOUT.md`：目录标准、文件归位判据、迁移步骤
 - `templates/AGENTS.project.md`：项目卡模板
 - `playbooks/design-research.md`：对照表模板与提问清单

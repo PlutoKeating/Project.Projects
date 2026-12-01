@@ -33,29 +33,33 @@ A portable constitution for coding agents: one global `AGENTS.md`, per-project c
 
 ## 怎么用
 
-```bash
-git clone https://github.com/PlutoKeating/Project.Projects.git
-cd Project.Projects
+在项目根目录，三步：
 
-ln -s "$PWD/AGENTS.md" ~/.codex/AGENTS.md
-ln -s "$PWD/AGENTS.md" ~/.claude/CLAUDE.md
-ln -s "$PWD/AGENTS.md" ~/.config/opencode/AGENTS.md
-ln -s "$PWD/AGENTS.md" ~/.gemini/GEMINI.md
+```bash
+git clone https://github.com/PlutoKeating/Project.Projects.git .agents
+cp .agents/templates/AGENTS.project.md AGENTS.md
+git add .agents AGENTS.md && git commit -m "接入项目规范：.agents 与项目卡"
 ```
 
-目标位置已有同名文件时先 `mv` 成 `.bak`，`ln -s` 不会覆盖已有文件。
+然后把根目录 `AGENTS.md` 填成这个项目自己的卡：这是什么、命令、文档地图、本地硬约束、谁能授权。
 
-| 工具 | 全局位置 |
-|---|---|
-| Codex | `~/.codex/AGENTS.md` |
-| Claude Code | `~/.claude/CLAUDE.md` |
-| OpenCode / UltraCode | `~/.config/opencode/AGENTS.md` |
-| Gemini CLI | `~/.gemini/GEMINI.md` |
+目录名用 `.agents/`，因为根目录本来就有 `AGENTS.md`，两者同名同源，一眼能看出是这个项目的 agent 配置。完整理由、升级方式、多仓库协作见 [docs/WORKFLOW.md](https://github.com/PlutoKeating/Project.Projects/blob/main/docs/WORKFLOW.md)。
 
-然后给每个项目写它自己的 `AGENTS.md`，只写这个项目独有的东西。示例：
+接入后：
+
+```
+项目根/
+├── .agents/            规范正本
+├── AGENTS.md           项目卡，第一行指向 .agents/AGENTS.md
+└── ...
+```
+
+项目卡的写法：
 
 ```markdown
-# AGENTS.md
+# AGENTS.md — 周报系统
+
+> 全局规范见 `.agents/AGENTS.md`。开工前先读它，再读本文件。
 
 ## 这个仓库是什么
 把散落的会议记录整理成可检索的周报。
@@ -67,15 +71,26 @@ ln -s "$PWD/AGENTS.md" ~/.gemini/GEMINI.md
 
 ## 文档地图
 - 架构：`docs/ARCHITECTURE.md`
-- 接口：`docs/API.md`
 
 ## 本地硬约束
 - 合入 main 即部署生产，合并前必须跑一遍验证。
-- 数据库迁移要手工执行，构建不会跑。
 
 ## 谁能授权
 生产发布、改仓库可见性，找 @owner。
 ```
+
+### 不在任何仓库里怎么办
+
+临时脚本、办公文件这类没有仓库的场景，才把规范软链到工具的全局位置：
+
+```bash
+ln -s <你的 checkout>/AGENTS.md ~/.codex/AGENTS.md
+ln -s <你的 checkout>/AGENTS.md ~/.claude/CLAUDE.md
+ln -s <你的 checkout>/AGENTS.md ~/.config/opencode/AGENTS.md
+ln -s <你的 checkout>/AGENTS.md ~/.gemini/GEMINI.md
+```
+
+有仓库的时候不要用这套，项目里的 `.agents/` 是唯一来源。
 
 ## 新项目：一句话
 
@@ -106,6 +121,7 @@ ln -s "$PWD/AGENTS.md" ~/.gemini/GEMINI.md
 ```
 AGENTS.md                 全局规范正本
 docs/
+  WORKFLOW.md             接入、升级与多仓库协作
   PROJECT_LAYOUT.md       目录树标准与文件归位判据
 templates/
   AGENTS.project.md       项目卡模板
