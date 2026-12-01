@@ -8,7 +8,7 @@ A portable constitution for coding agents: one global `AGENTS.md`, per-project c
 
 ## 这是什么
 
-一份可以软链到 Codex、Claude Code、OpenCode / UltraCode、Gemini CLI 的全局协作规范，加一个按需加载的操作手册。
+一份可以软链到 Codex、Claude Code、OpenCode / UltraCode、Gemini CLI 的全局协作规范，加一个按需加载的操作手册，以及一套起手即用的项目脚手架。
 
 它解决的问题：把规则写在项目里，换个项目就失效；把规则堆成一份长文件，模型读到后面就忘了前面；同一段规则复制进十个仓库，改一处漏九处。
 
@@ -70,13 +70,56 @@ git clone https://github.com/PlutoKeating/Project.Projects.git ~/Project.Project
 生产发布、改仓库可见性，找 @owner。
 ```
 
+## 新项目：一句话起手
+
+```bash
+~/Project.Projects/bin/new-project.sh ~/Project.Foo                    # 代码项目
+~/Project.Projects/bin/new-project.sh ./周报 --profile research        # 调研、论文、课程
+~/Project.Projects/bin/new-project.sh ./方案 --profile bare            # 只有文档
+```
+
+建出来的是：目录骨架、填好名字的项目卡、README、`.gitignore`、首个提交。三个 profile 只决定起手建哪些目录：
+
+| profile | 骨架 |
+|---|---|
+| `code` | `src/` `tests/` `scripts/` `docs/` `ops/` |
+| `research` | `notes/` `data/` `reports/` `scripts/` `docs/` |
+| `bare` | `docs/` `scripts/` |
+
+给 agent 的一句话：
+
+> 按 Project.Projects 的规范开一个新项目：`~/Project.Projects/bin/new-project.sh ~/Project.Foo --profile code`，然后补齐 AGENTS.md 里的命令和 README 的那句话。
+
+## 已有项目：接入与体检
+
+```bash
+cd ~/some-repo
+~/Project.Projects/bin/adopt-project.sh --report    # 只报不改
+~/Project.Projects/bin/adopt-project.sh             # 生成项目卡
+```
+
+脚本识别技术栈，把检测到的安装、验证、运行命令填进项目卡，同时报出三类布局问题：回答不了「装什么、谁写、何时清空」的桶目录、根目录下的散文件、没写进目录表的顶层目录。
+
+它只读现有文件，不移动、不删除任何东西。改造由你决定，一次移动一类，一次提交。
+
+## 目录规范
+
+顶层每个目录都要能回答三个问题：装什么、谁往里写、什么时候清空。完整判据、文件归位表、禁止清单、迁移步骤见 [docs/PROJECT_LAYOUT.md](docs/PROJECT_LAYOUT.md)。
+
 ## 目录
 
 ```
 AGENTS.md                 全局规范正本
+docs/
+  PROJECT_LAYOUT.md       目录树标准与文件归位判据
+templates/
+  AGENTS.project.md       项目卡模板
 playbooks/
   design-research.md      引入新设计前的调研与提问清单
-bin/link-harnesses.sh     建立各工具软链
+bin/
+  link-harnesses.sh       建立各工具软链
+  new-project.sh          按规范新建项目
+  adopt-project.sh        接入已有项目并体检布局
 ```
 
 ## 设计原则

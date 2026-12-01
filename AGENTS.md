@@ -149,3 +149,6 @@
 ## 14. 索引
 
 - `playbooks/design-research.md`：对照表模板与提问清单
+- `docs/PROJECT_LAYOUT.md`：目录标准、文件归位判据、迁移步骤
+- `bin/new-project.sh`：按规范新建项目
+- `bin/adopt-project.sh`：接入已有项目并体检布局
