@@ -33,10 +33,14 @@ A portable constitution for coding agents: one global `AGENTS.md`, per-project c
 
 ```bash
 git clone https://github.com/PlutoKeating/Project.Projects.git ~/Project.Projects
-~/Project.Projects/bin/link-harnesses.sh
+
+ln -s ~/Project.Projects/AGENTS.md ~/.codex/AGENTS.md
+ln -s ~/Project.Projects/AGENTS.md ~/.claude/CLAUDE.md
+ln -s ~/Project.Projects/AGENTS.md ~/.config/opencode/AGENTS.md
+ln -s ~/Project.Projects/AGENTS.md ~/.gemini/GEMINI.md
 ```
 
-脚本把各工具的全局位置软链到本仓库的 `AGENTS.md`，已存在的普通文件会先备份。
+目标位置已有同名文件时先 `mv` 成 `.bak`，`ln -s` 不会覆盖已有文件。
 
 | 工具 | 全局位置 |
 |---|---|
@@ -70,15 +74,13 @@ git clone https://github.com/PlutoKeating/Project.Projects.git ~/Project.Project
 生产发布、改仓库可见性，找 @owner。
 ```
 
-## 新项目：一句话起手
+## 新项目：一句话
 
-```bash
-~/Project.Projects/bin/new-project.sh ~/Project.Foo                    # 代码项目
-~/Project.Projects/bin/new-project.sh ./周报 --profile research        # 调研、论文、课程
-~/Project.Projects/bin/new-project.sh ./方案 --profile bare            # 只有文档
-```
+对 agent 说这一句：
 
-建出来的是：目录骨架、填好名字的项目卡、README、`.gitignore`、首个提交。三个 profile 只决定起手建哪些目录：
+> 读 `~/Project.Projects/docs/PROJECT_LAYOUT.md`，在 `~/Project.Foo` 起一个 code 项目：按标准建目录、用 `templates/AGENTS.project.md` 填出项目卡、写 README 和 `.gitignore`，然后 `git init` 并做首个提交。
+
+骨架三档，取决于项目形态：
 
 | profile | 骨架 |
 |---|---|
@@ -86,25 +88,15 @@ git clone https://github.com/PlutoKeating/Project.Projects.git ~/Project.Project
 | `research` | `notes/` `data/` `reports/` `scripts/` `docs/` |
 | `bare` | `docs/` `scripts/` |
 
-给 agent 的一句话：
+人自己动手就是几个 `mkdir`、三个文件、一次 `git init`。标准写在文档里，由执行者照着做，仓库里不放可执行文件。
 
-> 按 Project.Projects 的规范开一个新项目：`~/Project.Projects/bin/new-project.sh ~/Project.Foo --profile code`，然后补齐 AGENTS.md 里的命令和 README 的那句话。
+## 已有项目：接入
 
-## 已有项目：接入与体检
+对 agent 说这一句：
 
-```bash
-cd ~/some-repo
-~/Project.Projects/bin/adopt-project.sh --report    # 只报不改
-~/Project.Projects/bin/adopt-project.sh             # 生成项目卡
-```
+> 读 `~/Project.Projects/docs/PROJECT_LAYOUT.md`，体检当前仓库：哪些顶层目录回答不了「装什么、谁写、什么时候清空」，根目录有哪些不属于入口文件，哪些目录没写进项目卡的目录表。先只报告，不动文件；我确认后再按 `templates/AGENTS.project.md` 生成项目卡。
 
-脚本识别技术栈，把检测到的安装、验证、运行命令填进项目卡，同时报出三类布局问题：回答不了「装什么、谁写、何时清空」的桶目录、根目录下的散文件、没写进目录表的顶层目录。
-
-它只读现有文件，不移动、不删除任何东西。改造由你决定，一次移动一类，一次提交。
-
-## 目录规范
-
-顶层每个目录都要能回答三个问题：装什么、谁往里写、什么时候清空。完整判据、文件归位表、禁止清单、迁移步骤见 [docs/PROJECT_LAYOUT.md](docs/PROJECT_LAYOUT.md)。
+体检的判据在 [docs/PROJECT_LAYOUT.md](docs/PROJECT_LAYOUT.md) 的「文件归位判据」「禁止」「新增顶层目录」三节，迁移顺序在同一页的「已有项目怎么迁」。
 
 ## 目录
 
@@ -116,10 +108,6 @@ templates/
   AGENTS.project.md       项目卡模板
 playbooks/
   design-research.md      引入新设计前的调研与提问清单
-bin/
-  link-harnesses.sh       建立各工具软链
-  new-project.sh          按规范新建项目
-  adopt-project.sh        接入已有项目并体检布局
 ```
 
 ## 设计原则
@@ -149,4 +137,4 @@ bin/
 
 The structure follows three published points: keep the always-on prompt minimal, keep instructions specific enough to be checkable, and keep a single source of truth so rules cannot contradict each other.
 
-Run `bin/link-harnesses.sh` after cloning to wire it into Codex, Claude Code, OpenCode / UltraCode, and Gemini CLI. Licensed under Apache-2.0.
+Symlink `AGENTS.md` into each tool's global instruction path after cloning (see 怎么用). Licensed under Apache-2.0.
