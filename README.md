@@ -1,5 +1,7 @@
 # Project.Projects
 
+https://github.com/PlutoKeating/Project.Projects
+
 A portable constitution for coding agents: one global `AGENTS.md`, per-project cards, and playbooks that load only when needed.
 
 [English summary](#english-summary) · [许可](#许可)
@@ -32,12 +34,13 @@ A portable constitution for coding agents: one global `AGENTS.md`, per-project c
 ## 怎么用
 
 ```bash
-git clone https://github.com/PlutoKeating/Project.Projects.git ~/Project.Projects
+git clone https://github.com/PlutoKeating/Project.Projects.git
+cd Project.Projects
 
-ln -s ~/Project.Projects/AGENTS.md ~/.codex/AGENTS.md
-ln -s ~/Project.Projects/AGENTS.md ~/.claude/CLAUDE.md
-ln -s ~/Project.Projects/AGENTS.md ~/.config/opencode/AGENTS.md
-ln -s ~/Project.Projects/AGENTS.md ~/.gemini/GEMINI.md
+ln -s "$PWD/AGENTS.md" ~/.codex/AGENTS.md
+ln -s "$PWD/AGENTS.md" ~/.claude/CLAUDE.md
+ln -s "$PWD/AGENTS.md" ~/.config/opencode/AGENTS.md
+ln -s "$PWD/AGENTS.md" ~/.gemini/GEMINI.md
 ```
 
 目标位置已有同名文件时先 `mv` 成 `.bak`，`ln -s` 不会覆盖已有文件。
@@ -78,7 +81,7 @@ ln -s ~/Project.Projects/AGENTS.md ~/.gemini/GEMINI.md
 
 对 agent 说这一句：
 
-> 读 `~/Project.Projects/docs/PROJECT_LAYOUT.md`，在 `~/Project.Foo` 起一个 code 项目：按标准建目录、用 `templates/AGENTS.project.md` 填出项目卡、写 README 和 `.gitignore`，然后 `git init` 并做首个提交。
+> 按 https://github.com/PlutoKeating/Project.Projects 的 `docs/PROJECT_LAYOUT.md`，在这里起一个 code 项目：按标准建目录、用 `templates/AGENTS.project.md` 填出项目卡、写 README 和 `.gitignore`，然后 `git init` 并做首个提交。
 
 骨架三档，取决于项目形态：
 
@@ -94,9 +97,9 @@ ln -s ~/Project.Projects/AGENTS.md ~/.gemini/GEMINI.md
 
 对 agent 说这一句：
 
-> 读 `~/Project.Projects/docs/PROJECT_LAYOUT.md`，体检当前仓库：哪些顶层目录回答不了「装什么、谁写、什么时候清空」，根目录有哪些不属于入口文件，哪些目录没写进项目卡的目录表。先只报告，不动文件；我确认后再按 `templates/AGENTS.project.md` 生成项目卡。
+> 按 https://github.com/PlutoKeating/Project.Projects 的 `docs/PROJECT_LAYOUT.md` 体检这个仓库：哪些顶层目录回答不了「装什么、谁写、什么时候清空」，根目录有哪些不属于入口文件，哪些目录没写进项目卡的目录表。先只报告，不动文件；我确认后再按 `templates/AGENTS.project.md` 生成项目卡。
 
-体检的判据在 [docs/PROJECT_LAYOUT.md](docs/PROJECT_LAYOUT.md) 的「文件归位判据」「禁止」「新增顶层目录」三节，迁移顺序在同一页的「已有项目怎么迁」。
+体检的判据在 [docs/PROJECT_LAYOUT.md](https://github.com/PlutoKeating/Project.Projects/blob/main/docs/PROJECT_LAYOUT.md) 的「文件归位判据」「禁止」「新增顶层目录」三节，迁移顺序在同一页的「已有项目怎么迁」。
 
 ## 目录
 
