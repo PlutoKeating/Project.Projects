@@ -33,13 +33,16 @@ A portable constitution for coding agents: one global `AGENTS.md`, per-project c
 
 ## 怎么用
 
-在项目根目录，三步：
+在项目根目录，四步：
 
 ```bash
 git clone https://github.com/PlutoKeating/Project.Projects.git .agents
+rm -rf .agents/.git
 cp .agents/templates/AGENTS.project.md AGENTS.md
 git add .agents AGENTS.md && git commit -m "接入项目规范：.agents 与项目卡"
 ```
+
+第二行不能省：留着 `.agents/.git`，git 只会记一个 gitlink，别人 clone 下来是空目录。
 
 然后把根目录 `AGENTS.md` 填成这个项目自己的卡：这是什么、命令、文档地图、本地硬约束、谁能授权。
 
