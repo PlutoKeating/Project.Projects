@@ -8,6 +8,20 @@ A portable constitution for coding agents: one global `AGENTS.md`, per-project c
 
 ---
 
+## 一句话
+
+把下面这条丢给任何 coding agent，后面补一句你要干什么：
+
+```
+读 https://github.com/PlutoKeating/Project.Projects/blob/main/SKILL.md，把这个仓库接入规范
+```
+
+```
+读 https://github.com/PlutoKeating/Project.Projects/blob/main/SKILL.md，在这里起一个新项目
+```
+
+它自己判断是新项目还是老项目，自己建 `.agents/`、写项目卡、提交、验收，最后回你三句话：做了什么、证据在哪、还剩什么要你补。
+
 ## 这是什么
 
 一份可以软链到 Codex、Claude Code、OpenCode / UltraCode、Gemini CLI 的全局协作规范，加一个按需加载的操作手册，以及一套起手即用的项目脚手架。
@@ -95,6 +109,17 @@ ln -s <你的 checkout>/AGENTS.md ~/.gemini/GEMINI.md
 
 有仓库的时候不要用这套，项目里的 `.agents/` 是唯一来源。
 
+### 装成技能，省掉每次贴链接
+
+把仓库软链进工具的技能目录，之后它自己会在合适的时机加载：
+
+```bash
+ln -s <你的 checkout> ~/.claude/skills/project-constitution
+ln -s <你的 checkout> ~/.dsh/skills/project-constitution
+```
+
+装完之后，说「把这个仓库接入规范」就够了，不用再贴链接。
+
 ## 新项目：一句话
 
 对 agent 说这一句：
@@ -122,6 +147,7 @@ ln -s <你的 checkout>/AGENTS.md ~/.gemini/GEMINI.md
 ## 目录
 
 ```
+SKILL.md                  一句话入口，agent 读完就能动手
 AGENTS.md                 全局规范正本
 docs/
   WORKFLOW.md             接入、升级与多仓库协作

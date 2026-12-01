@@ -150,6 +150,7 @@
 
 ## 14. 索引
 
+- `SKILL.md`：一句话接入、体检、起新项目
 - `docs/WORKFLOW.md`：接入、升级与多仓库协作
 - `docs/PROJECT_LAYOUT.md`：目录标准、文件归位判据、迁移步骤
 - `templates/AGENTS.project.md`：项目卡模板
