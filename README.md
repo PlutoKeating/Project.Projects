@@ -8,7 +8,7 @@ A portable constitution for coding agents: one global `AGENTS.md`, per-project c
 
 ## 这是什么
 
-一份可以软链到 Codex、Claude Code、OpenCode / UltraCode、Gemini CLI 的全局协作规范，加两个按需加载的操作手册。
+一份可以软链到 Codex、Claude Code、OpenCode / UltraCode、Gemini CLI 的全局协作规范，加一个按需加载的操作手册。
 
 它解决的问题：把规则写在项目里，换个项目就失效；把规则堆成一份长文件，模型读到后面就忘了前面；同一段规则复制进十个仓库，改一处漏九处。
 
@@ -18,9 +18,9 @@ A portable constitution for coding agents: one global `AGENTS.md`, per-project c
 
 | 层 | 放在哪 | 写什么 |
 |---|---|---|
-| 全局 | 本仓库的 `AGENTS.md`，软链到各工具 | 跨项目不变量：决策方式、完成定义、Git 纪律、文风 |
+| 全局 | 本仓库的 `AGENTS.md`，软链到各工具 | 跨项目不变量：决策方式、完成定义、Git 纪律、子代理派遣、文风 |
 | 项目 | 每个仓库自己的 `AGENTS.md` | 这个仓库独有的事实：命令、部署流向、谁能授权 |
-| 按需 | `playbooks/` | 低频但很长的流程：引入新设计前的调研、派子代理的 brief |
+| 按需 | `playbooks/` | 低频但很长的流程：引入新设计前的调研 |
 
 三层之外的经验，来自公开文档里的几条共识：
 
@@ -76,7 +76,6 @@ git clone https://github.com/PlutoKeating/Project.Projects.git ~/Project.Project
 AGENTS.md                 全局规范正本
 playbooks/
   design-research.md      引入新设计前的调研与提问清单
-  subagent-brief.md       派子代理的 brief 模板
 bin/link-harnesses.sh     建立各工具软链
 ```
 
