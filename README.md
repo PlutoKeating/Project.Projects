@@ -36,7 +36,7 @@
 |---|---|---|
 | `.agents/AGENTS.md` | 怎么做事的通用准则 | 每次开工 |
 | `AGENTS.md`（项目根） | 这个仓库独有的事实 | 每次开工 |
-| `.agents/playbooks/` | 引入新设计前怎么调研 | 需要时 |
+| `.agents/playbooks/` | 调研、界面检查、办公交付、单人与协作等低频流程 | 需要时 |
 
 项目根的 `AGENTS.md` 第一行指向 `.agents/AGENTS.md`，agent 顺着读下去。通用准则不重复，项目事实不外溢。
 
