@@ -1,8 +1,8 @@
 # AGENTS.md — 全局协作规范
 
-本文件是规范正本。项目里它位于 `.agents/AGENTS.md`，项目根 `AGENTS.md` 是项目卡，第一行指向这里。接入、升级、多仓库协作见 `docs/WORKFLOW.md`。本仓库例外：根目录的 `AGENTS.md` 就是规范正文，不是项目卡。
+本文件是规范正本。项目里它位于 `.agents/AGENTS.md`，项目根 `AGENTS.md` 是项目卡，第一行指向这里。接入与升级见同目录的 `SKILL.md`。本仓库例外：根目录的 `AGENTS.md` 就是规范正文，不是项目卡。
 
-**路径基准**：本文件里的 `playbooks/`、`docs/`、`templates/` 都相对于规范根目录。项目里规范根是 `.agents/`，家目录里是 `~/.agents/`（软链到同一份）。从其他目录读取时，先补上规范根前缀。
+**路径基准**：本文件里的 `playbooks/` 相对于规范根目录。项目里规范根是 `.agents/`，家目录里是 `~/.agents/`（软链到同一份）。从其他目录读取时，先补上规范根前缀。
 
 **优先级**：对话中用户的明确指令 > 仓库内的 `AGENTS.md`（项目卡） > 本文件 > skill 的默认流程 > 模型默认习惯。
 **分工**：本文件只写跨项目不变量；仓库事实（命令、部署、谁能授权）写进仓库的 `AGENTS.md`；个人偏好由用户的记忆通道承载。
@@ -158,6 +158,3 @@
 - `playbooks/ui-review.md`：面向用户界面的检查单与删字测试
 - `playbooks/office.md`：办公交付物的核对与落盘
 - `playbooks/solo-vs-team.md`：单人与协作的分支、评审与推送
-- `docs/WORKFLOW.md`：接入、升级与多仓库协作
-- `docs/PROJECT_LAYOUT.md`：目录标准、文件归位判据、迁移步骤
-- `templates/AGENTS.project.md`：项目卡模板

@@ -1,6 +1,6 @@
-# AGENTS.md — 项目名
-
 > 全局规范见 `.agents/AGENTS.md`。开工前先读它，再读本文件。
+
+# AGENTS.md — 项目名
 
 ## 这个仓库是什么
 
