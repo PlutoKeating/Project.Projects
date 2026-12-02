@@ -40,6 +40,8 @@
 
 项目根的 `AGENTS.md` 第一行指向 `.agents/AGENTS.md`，agent 顺着读下去。通用准则不重复，项目事实不外溢。
 
+本仓库自身没有项目卡：根目录的 `AGENTS.md` 就是规范正文。上面的三层结构是给别的仓库接入时用的。
+
 ## 接入四步
 
 在项目根目录：
@@ -113,15 +115,19 @@ ln -s <你的 checkout> ~/.dsh/skills/project-constitution
 ## 仓库结构
 
 ```
+AGENTS.md                 规范正本（本仓库即规范，不是项目卡）
 SKILL.md                  一句话入口，agent 读完就能动手
-AGENTS.md                 规范正本
 docs/
   PROJECT_LAYOUT.md       目录标准与文件归位判据
   WORKFLOW.md             接入、升级与多仓库协作
+  design/                 规范改版的设计文档与实施计划
 templates/
   AGENTS.project.md       项目卡模板
 playbooks/
   design-research.md      引入新设计前的调研与提问
+  ui-review.md            面向用户界面的检查单
+  office.md               办公交付物的核对与落盘
+  solo-vs-team.md         单人与协作的分支、评审与推送
 ```
 
 ## English
