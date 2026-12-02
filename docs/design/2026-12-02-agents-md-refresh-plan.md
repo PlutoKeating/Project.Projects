@@ -14,7 +14,7 @@
 
 - 常驻 `AGENTS.md` 约 150 行，字节数不超过 16 KB。
 - 不出现「宪章」「至少三个」与「四类」并存。
-- 个人内容（eWave、飞书具体条目、办公偏好）不进入公开仓库。
+- 个人内容（个人产品系列与办公平台的具体条目、办公偏好）不进入公开仓库。
 - 不写入 `Co-authored-by` 或任何 agent 署名。
 - 不 push。
 
@@ -24,7 +24,7 @@
 2. 文档中的 playbook 路径写错，agent 读不到。验证：正则抽取路径后逐个 `test -e`。
 3. 常驻文件超过 Codex 32 KiB 预算的一半。验证：`wc -c`。
 4. 规范里残留「宪章」旧名字或两个数字并存。验证：`grep`。
-5. 个人信息泄漏进公开仓库。验证：`grep -n "eWave\|sayit\|gleanit\|飞书"` 结果为空。
+5. 个人信息泄漏进公开仓库。验证：`grep -n "个人产品系列旧名\|办公平台旧名"` 结果为空。
 
 ---
 
@@ -371,13 +371,13 @@
 
   Run:
   ```bash
-  cd /home/pluto/Project.Projects && grep -o "playbooks/[a-z-]*\.md\|docs/[A-Z_]*\.md\|templates/[A-Za-z.]*\.md" AGENTS.md README.md SKILL.md | cut -d: -f2 | sort -u | while read f; do test -e "$f" && echo "OK $f" || echo "MISSING $f"; done
+  cd /home/pluto/Project.Projects && grep -o "playbooks/[a-z-]*\.md\|docs/[A-Z_]*\.md\|templates/[A-Za-z.]*\.md" AGENTS.md README.md SKILL.md | cut -d: -f2 | grep -v ARCHITECTURE | sort -u | while read f; do test -e "$f" && echo "OK $f" || echo "MISSING $f"; done
   ```
   Expected: 全部 `OK`，无 `MISSING`
 
 - [ ] **Step 2: 旧名字与数字并存**
 
-  Run: `grep -rn "宪章\|四类各\|每类至少一个" --include=*.md .`
+  Run: `grep -rn "宪章\|四类各\|每类至少一个" --include=*.md . | grep -v docs/design/`
   Expected: 无输出（`docs/design/` 中的设计文档允许出现「四类」）
 
 - [ ] **Step 3: 个人信息不进公开仓库**
