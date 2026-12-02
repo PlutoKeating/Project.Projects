@@ -7,6 +7,8 @@ description: 把项目接入统一的 AGENTS.md 规范：已有项目体检并�
 
 一句话用法：让 agent 读这个文件，再说清楚是「新项目」还是「已有项目」。
 
+与全局规范冲突时，以全局规范为准（见 `.agents/AGENTS.md` §4–§5）。
+
 ```
 读 https://github.com/PlutoKeating/Project.Projects/blob/main/SKILL.md，把这个仓库接入规范
 ```
@@ -81,7 +83,7 @@ ls AGENTS.md 2>/dev/null             # 已有项目卡就别覆盖
 
 ## C. 起一个新项目
 
-1. 只问三件事：做什么、给谁用、放在哪个目录。其余自己定。
+1. 只问三件事：做什么、给谁用、放在哪个目录。其余按全局规范 §4 自己定。
 2. 选 profile 建骨架，判据见 `.agents/docs/PROJECT_LAYOUT.md`：
    - `code`：`src/` `tests/` `scripts/` `docs/` `ops/`
    - `research`：`notes/` `data/` `reports/` `scripts/` `docs/`
