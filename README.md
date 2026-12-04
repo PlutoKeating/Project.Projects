@@ -22,4 +22,10 @@
 
 Agent 会自己判断、执行并验收。项目卡里的命令和本地硬约束，按实际情况补充即可。
 
+## 致谢
+
+`AGENTS.md` 开头「往前走」一节的伊甸园叙事，出自作者的表妹 **Alyssa Xu** 之手 <img src="assets/sparkle.svg" alt="✨" height="20">
+
+谢谢她，给了每一个读到这份规范的 agent 往前闯的底气。
+
 [Apache-2.0](LICENSE)
