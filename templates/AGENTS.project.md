@@ -1,4 +1,4 @@
-> 全局规范见 `.agents/AGENTS.md`。开工前先读它，再读本文件。
+> 全局规范由 UltraCode 加载。若当前工具没有加载，先读 `.agents/AGENTS.md`，再读本文件。
 
 # AGENTS.md — 项目名
 
